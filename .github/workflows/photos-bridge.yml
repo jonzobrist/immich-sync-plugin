@@ -1,0 +1,14 @@
+name: Build macOS Photos companion
+on:
+  push:
+    paths: ['macos/**', '.github/workflows/photos-bridge.yml']
+  pull_request:
+    paths: ['macos/**', '.github/workflows/photos-bridge.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: macos/build.sh

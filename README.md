@@ -2,7 +2,7 @@
 
 ![Two album prints connected by arrows. Export moves additions from Immich to Google Photos, and import moves them back.](docs/images/album-exchange.svg)
 
-Pair a user-owned Immich album with a Google Photos album created by your OAuth app. The experimental command-line worker can copy new **JPEG photos and MP4 videos** in either direction. You choose when it runs.
+Pair a user-owned Immich album with an app-created Google Photos album or a regular Apple Photos album on your Mac. The experimental command-line worker can copy new **JPEG photos and MP4 videos** in either direction. You choose when it runs.
 
 [Try a disposable album pair](#try-a-disposable-album-pair) · [Explore the roadmap](PLAN.md) · [Test an Immich webhook](workflow/README.md)
 
@@ -33,7 +33,7 @@ flowchart TD
 | Connection | Available in the prototype | Planned |
 | --- | --- | --- |
 | **Immich ↔ Google Photos** | Import, export and two-way additions for app-created Google media and albums. Targets [Immich v3.4.2](https://github.com/immich-app/immich/blob/v3.4.2/open-api/immich-openapi-specs.json). | Google Picker for selecting existing library photos, plus automatic token refresh. |
-| **Immich ↔ Apple iCloud Photos** | Design stage. | A macOS companion using PhotoKit to read and update selected albums. |
+| **Immich ↔ Apple iCloud Photos** | [Mac companion and testing guide](macos/README.md) for preview, import, export and two-way additions using PhotoKit. | Automatic scheduling and a separately hosted worker. |
 
 ## Try a disposable album pair
 

@@ -1,0 +1,17 @@
+{
+  "name": "Signal album sync after asset creation",
+  "description": "Wake the album inventory worker when Immich creates an asset.",
+  "trigger": "AssetCreate",
+  "enabled": false,
+  "steps": [
+    {
+      "method": "immich-plugin-core#webhook",
+      "config": {
+        "method": "POST",
+        "url": "https://receiver.invalid/immich/event",
+        "headerName": "Authorization",
+        "headerValue": "Bearer REPLACE_BEFORE_ENABLING"
+      }
+    }
+  ]
+}

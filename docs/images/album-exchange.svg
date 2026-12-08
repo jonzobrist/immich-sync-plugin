@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="404" viewBox="0 0 960 404" role="img" aria-labelledby="title desc">
+  <title id="title">Immich Album Sync</title>
+  <desc id="desc">Two illustrated album prints connected by export and import arrows. A local worker moves additions between Immich and Google Photos.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#53726e"/></pattern>
+    <g id="coast">
+      <rect width="216" height="120" fill="#f4c486"/>
+      <circle cx="151" cy="38" r="23" fill="#ed704f"/>
+      <path d="M0 78 46 47 73 59 112 29 166 76 216 55V120H0Z" fill="#729f91"/>
+      <path d="m0 91 58-21 38 6 44-19 76 27v36H0Z" fill="#385f59"/>
+      <path d="M0 87Q50 79 97 89t119-1v32H0Z" fill="#93cfc3"/>
+      <path d="M0 107q28-17 75-10t66 0q-14 9-58 9t-65 14H0Z" fill="#f4dcac"/>
+    </g>
+  </defs>
+  <rect width="960" height="404" rx="18" fill="#183835"/>
+  <rect width="960" height="404" rx="18" fill="url(#grid)" opacity=".43"/>
+  <g font-family="Georgia,serif" fill="#fff1d8"><text x="42" y="80" font-size="66" letter-spacing="-2">Immich Album Sync</text></g>
+  <text x="46" y="120" font-family="Arial,sans-serif" font-size="22" fill="#b8dacf">Move album additions in either direction.</text>
+  <g transform="translate(63 160) rotate(-4 120 100)">
+    <rect x="-4" y="6" width="240" height="184" rx="4" fill="#678e83"/>
+    <rect width="240" height="184" rx="4" fill="#fff3dc"/>
+    <use xlink:href="#coast" x="12" y="12"/>
+    <text x="16" y="165" font-family="Georgia,serif" font-size="26" fill="#183835">Immich</text>
+  </g>
+  <g transform="translate(655 160) rotate(4 120 100)">
+    <rect x="5" y="6" width="240" height="184" rx="4" fill="#678e83"/>
+    <rect width="240" height="184" rx="4" fill="#fff3dc"/>
+    <use xlink:href="#coast" x="12" y="12"/>
+    <text x="16" y="165" font-family="Georgia,serif" font-size="26" fill="#183835">Google Photos</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="bold">
+    <text x="480" y="206" fill="#f8c277">Export</text>
+    <path d="M339 228h277m-15-12 15 12-15 12" fill="none" stroke="#f8c277" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M621 270H344m15-12-15 12 15 12" fill="none" stroke="#a3d8c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="480" y="309" fill="#a3d8c6">Import</text>
+  </g>
+</svg>

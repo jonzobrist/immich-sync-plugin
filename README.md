@@ -1,13 +1,39 @@
 # Immich Album Sync
 
-An experimental command-line worker for copying additions between a selected Immich album and a Google Photos album. Preview the changes, choose import, export, or both, then apply. The worker supports JPEG and MP4. It never deletes library assets.
+![Two album prints connected by arrows. Export moves additions from Immich to Google Photos, and import moves them back.](docs/images/album-exchange.svg)
 
-| Integration | Current implementation |
-| --- | --- |
-| Immich | Reads a user-owned album, downloads originals, uploads media and attaches existing assets. Targets the [v3.4.2 API schema](https://github.com/immich-app/immich/blob/v3.4.2/open-api/immich-openapi-specs.json). |
-| Google Photos | Creates an album and exchanges app-created media. Google Picker import from the wider library and automatic token refresh are planned. |
-| Apple iCloud Photos | Planned macOS PhotoKit companion. See the [implementation plan](PLAN.md). |
-| Immich workflows | Includes a [webhook configuration and diagnostic receiver](workflow/README.md). Run the worker manually for now. |
+Pair a user-owned Immich album with a Google Photos album created by your OAuth app. The experimental command-line worker can copy new **JPEG photos and MP4 videos** in either direction. You choose when it runs.
+
+[Try a disposable album pair](#try-a-disposable-album-pair) · [Explore the roadmap](PLAN.md) · [Test an Immich webhook](workflow/README.md)
+
+## Follow one photo
+
+Suppose you add `coast.jpg` to your Immich album and run an export. Here’s what happens across three runs.
+
+| Run | Immich album | Google album | Worker action |
+| --- | --- | --- | --- |
+| **Preview** | 🖼️ `coast.jpg` | Empty | Reports one planned upload. |
+| **Apply** | 🖼️ `coast.jpg` | 🖼️ `coast.jpg` | Uploads the file, saves its Google ID, then adds it to the album. |
+| **Repeat** | 🖼️ `coast.jpg` | 🖼️ `coast.jpg` | Finds the recorded match. Zero writes. |
+
+The SQLite journal also remembers the photo across album pairs. If a later pair needs the same photo in a second Google album, the worker can attach the existing Google asset.
+
+```mermaid
+flowchart TD
+    A["Read both albums and the local journal"] --> B{"What does the journal show?"}
+    B -->|New eligible photo| C["Upload and record its ID"]
+    C --> D["Attach to the destination album"]
+    B -->|Known asset needed in another album| D
+    B -->|Already in this album| E["Skip"]
+    B -->|Removal or uncertain upload| F["Flag for review"]
+```
+
+## Provider support
+
+| Connection | Available in the prototype | Planned |
+| --- | --- | --- |
+| **Immich ↔ Google Photos** | Import, export and two-way additions for app-created Google media and albums. Targets [Immich v3.4.2](https://github.com/immich-app/immich/blob/v3.4.2/open-api/immich-openapi-specs.json). | Google Picker for selecting existing library photos, plus automatic token refresh. |
+| **Immich ↔ Apple iCloud Photos** | Design stage. | A macOS companion using PhotoKit to read and update selected albums. |
 
 ## Try a disposable album pair
 

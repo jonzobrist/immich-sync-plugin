@@ -9,8 +9,8 @@ Immich v3.4.2 ships a workflow action named **Trigger Webhook**. The bundled plu
 3. Enable the workflow and add one synthetic photo to the test account. The probe exits after printing `Received an authenticated AssetCreate event.` It discards the payload and performs no transfer. Disable the test workflow afterward.
 
 ```sh
-export ALBUM_SYNC_PROBE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
-python3 workflow/probe.py
+export ALBUM_SYNC_PROBE_TOKEN="$(uv run python -c 'import secrets; print(secrets.token_hex(32))')"
+uv run python workflow/probe.py
 ```
 
 The receiver's confirmation establishes delivery. The v3.4.2 action ignores the HTTP response status, so the workflow's run status alone cannot confirm receipt. A production listener should coalesce authenticated events into reconciliation requests for its preconfigured pairs. The worker must read current membership before transferring anything. [Action implementation](https://github.com/immich-app/immich/blob/v3.4.2/packages/plugin-core/src/index.ts) · [HTTP host implementation](https://github.com/immich-app/immich/blob/v3.4.2/server/src/services/workflow-execution.service.ts)

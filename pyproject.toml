@@ -1,0 +1,6 @@
+[project]
+name = "immich-sync-plugin"
+version = "0.1.0.dev0"
+description = "Sync selected Immich albums with photo hosting providers"
+requires-python = ">=3.11"
+dependencies = []

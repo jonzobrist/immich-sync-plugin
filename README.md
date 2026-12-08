@@ -11,15 +11,15 @@ An experimental command-line worker for copying additions between a selected Imm
 
 ## Try a disposable album pair
 
-Use Python 3.11+ on Linux or macOS. Run the commands from the repository root. The automated checks use synthetic data and simulated provider responses. Live provider compatibility is still being evaluated.
+Use uv on Linux or macOS. Run `uv sync --locked` to prepare the Python 3.11+ environment. Run the commands from the repository root. The automated checks use synthetic data and simulated provider responses. Live provider compatibility is still being evaluated.
 
 1. Create a test Immich album and obtain its ID from the album URL. Set `IMMICH_API_URL` to your HTTPS server URL ending in `/api` and supply `IMMICH_API_KEY` through your environment. Reading requires `user.read`, `album.read` and `asset.read`. Export also needs `asset.download`. Import needs `asset.upload` and `albumAsset.create`.
 2. Enable the Photos Library API in a Google Cloud project. Obtain a user OAuth access token for your test account and set `GOOGLE_ACCESS_TOKEN`. Set `GOOGLE_ACCOUNT_SUB` to its OpenID Connect subject. Request `openid` and `https://www.googleapis.com/auth/photoslibrary.readonly.appcreateddata` for sync. Creating albums and exporting require `https://www.googleapis.com/auth/photoslibrary.appendonly`. Reuse the same OAuth project and account on later runs. [Google setup](https://developers.google.com/photos/overview/configure-your-app)
-3. Use an existing album created by that OAuth app, or run `python3 -m album_sync create-google-album "Sync test"` once and save the returned album ID.
+3. Use an existing album created by that OAuth app, or run `uv run python -m album_sync create-google-album "Sync test"` once and save the returned album ID.
 4. Put one disposable JPEG in the Immich album. Set the shell variables `IMMICH_ALBUM_ID` and `GOOGLE_ALBUM_ID`, then preview the export.
 
 ```sh
-python3 -m album_sync sync \
+uv run python -m album_sync sync \
   --immich-album "$IMMICH_ALBUM_ID" --google-album "$GOOGLE_ALBUM_ID" \
   --direction export --state ./sync.sqlite3
 ```
@@ -32,6 +32,6 @@ Google exposes only media created by the OAuth app through the Library API. A ph
 
 ## Development
 
-Run `python3 -m unittest discover -s tests -v` from the checkout. The [roadmap](PLAN.md) describes the Google Picker flow, Mac companion and live acceptance tests.
+Run `uv run python -m unittest discover -s tests -v` from the checkout. The [roadmap](PLAN.md) describes the Google Picker flow, Mac companion and live acceptance tests.
 
 Licensed under the [MIT License](LICENSE).

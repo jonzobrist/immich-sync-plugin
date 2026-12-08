@@ -22,7 +22,7 @@ def required_env(name):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python -m album_sync")
+    parser = argparse.ArgumentParser(prog="uv run python -m album_sync")
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser("create-google-album", help="create a Google Photos album")
     create.add_argument("title")
